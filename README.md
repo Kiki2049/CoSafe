@@ -1,10 +1,14 @@
 # CoSafe: Cooperative Runtime Safety Assurance for Mixed-Traffic Autonomous Driving
 
+[![arXiv](https://img.shields.io/badge/arXiv-2611.06204-b31b1b.svg)](https://arxiv.org/abs/2611.06204)
+[![ICSE 2027](https://img.shields.io/badge/ICSE-2027-blue.svg)](https://arxiv.org/abs/2611.06204)
+[![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
+
 In this work, we propose **CoSafe**, a modular and ADS-agnostic cooperative runtime safety assurance framework for mixed-traffic autonomous driving to extend runtime safety assurance from ego-centric takeover to scene-level cooperative intervention. CoSafe leverages vehicle-to-everything (V2X) communication to enable roadside units (RSUs) to monitor scene-level hazards and jointly mitigate hazards involving multiple vehicles.
 
 ![Overview](assets/Overview.png)
 
-This work has been submitted to ICSE 2027.
+This work has been accepted by the 49th IEEE/ACM International Conference on Software Engineering (**ICSE 2027**). 
 
 ## Benchmark
 
@@ -42,7 +46,7 @@ Refer to the official repo of [vllm](https://github.com/vllm-project/vllm).
 
 #### Step 1: Basic environment
 ```Shell
-git clone <anonymized-CoSafe-repo>
+git clone https://github.com/Kiki2049/CoSafe.git
 cd CoSafe
 conda create --name cosafe python=3.7 cmake=3.22.1
 conda activate cosafe
@@ -261,6 +265,11 @@ bash scripts/eval/run_cosafe_autoware.sh
 
 ### Evaluation of Ablation
 CoSafe's components can be ablated on TCP using the script `scripts/eval/run_parallel_cosafe_ablation.sh`. Three variants are available: `no_coop` (disable cooperative perception, RSU-only BEV), `no_risk` (disable the deadlock oracle), and `no_joint` (mitigate with per-AV greedy selection).
+```Shell
+conda activate cosafe
+# bash scripts/eval/run_parallel_cosafe_ablation.sh <method> <latency> <scenario> <ablation>
+bash scripts/eval/run_parallel_cosafe_ablation.sh tcp ideal Interdrive_no_npc no_coop
+```
 
 ### Evaluation of Mixed-Deployment
 Each scenario mixes TCP, LMDrive, and UniAD. Start the LMDrive inference server first (see [Evaluation of LMDrive](#evaluation-of-lmdrive)) and run the evaluation scripts:
@@ -323,3 +332,6 @@ We thank the authors of the following repositories for their contributions:
 * [CoLMDriver](https://github.com/cxliu0314/CoLMDriver)
 * [DeepAccident](https://github.com/tianqi-wang1996/DeepAccident)
 * [Bench2Drive](https://github.com/Thinklab-SJTU/Bench2Drive)
+
+## License
+This project is released under the [Apache 2.0 License](LICENSE). Bundled third-party code retains its original license; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
